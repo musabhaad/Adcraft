@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vibe Studio Editor — Edit and customize your AI-generated video ad">
+    <title>Vibe Studio — Editor</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+
+<body>
+    <div class="studio-layout" id="studioLayout">
+        <!-- === LEFT ICON NAV === -->
+        <nav class="studio-nav" id="studioNav">
+            <div class="nav-item active" data-panel="slideshow" id="navSlideshow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M3 9h18" />
+                </svg>
+                Slideshow
+            </div>
+            <div class="nav-item" data-panel="banner" id="navBanner">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="14" width="18" height="7" rx="1" />
+                    <path d="M3 3h18v8H3z" />
+                </svg>
+                Bottom banner
+            </div>
+            <div class="nav-item" data-panel="endscreen" id="navEndscreen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 6h16M4 10h16M4 14h10" />
+                </svg>
+                End screen
+            </div>
+            <div class="nav-item" data-panel="qrcode" id="navQrcode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                    <rect x="14" y="14" width="4" height="4" />
+                    <path d="M21 14h-3v3" />
+                    <path d="M14 21h3v-3" />
+                </svg>
+                QR code
+            </div>
+            <div class="nav-item" data-panel="music" id="navMusic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                </svg>
+                Music
+            </div>
+            <div class="nav-item" data-panel="voice" id="navVoice">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a4 4 0 0 1 4 4v7a4 4 0 1 1-8 0V5a4 4 0 0 1 4-4z" />
+                    <path d="M19 10v2a7 7 0 1 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="23" />
+                    <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+                Voice & Script
+            </div>
+        </nav>
+
+        <!-- === CENTER PANEL === -->
+        <section class="studio-panel" id="studioPanel">
+            <!-- SLIDESHOW PANEL -->
+            <div class="panel-view" id="panelSlideshow">
+                <div class="panel-header">
+                    <h2 class="panel-title">Slideshow</h2>
+                </div>
+                <div class="panel-content">
+                    <div class="image-list" id="imageList"></div>
+                    <button class="add-image-btn" id="addImageBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                        Need more images or videos?
+                    </button>
+                </div>
+            </div>
+
+            <!-- BOTTOM BANNER PANEL -->
+            <div class="panel-view" id="panelBanner" style="display:none">
+                <div class="panel-header">
+                    <h2 class="panel-title">Bottom banner</h2>
+                </div>
+                <div class="panel-content">
+                    <div class="form-group">
+                        <label class="label">Logo</label>
+                        <div class="logo-display">
+                            <div class="logo-thumb" id="bannerLogoThumb">
+                                <img id="bannerLogoImg" src="" alt="Logo">
+                            </div>
+                            <div class="logo-info">
+                                <span class="text" id="bannerLogoText">Logo found online</span><br>
+                                <span class="text" style="color:var(--text-muted)">You can upload your own logo.</span>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" id="uploadLogoBtn">Upload logo</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="label" for="bannerCompanyName">Company name</label>
+                        <input type="text" class="input" id="bannerCompanyName" placeholder="Company name">
+                    </div>
+                    <div class="form-group">
+                        <label class="label" for="bannerAddress">Address</label>
+                        <input type="text" class="input" id="bannerAddress" placeholder="Enter address">
+                        <div class="info-missing" id="addressMissing" style="display:none">Information missing.</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="label" for="bannerPhone">Phone Number</label>
+                        <input type="text" class="input" id="bannerPhone" placeholder="+1 (555) 000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label class="label" for="bannerWebsite">Website URL</label>
+                        <input type="text" class="input" id="bannerWebsite" placeholder="yourwebsite.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="label">Accent color</label>
+                        <div class="color-picker-group">
+                            <div class="color-swatch" id="accentSwatch" style="background:#5b5fc7">
+                                <input type="color" id="accentColorPicker" value="#5b5fc7">
+                            </div>
+                            <span class="color-hex" id="accentHex">#5b5fc7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- END SCREEN PANEL -->
+            <div class="panel-view" id="panelEndscreen" style="display:none">
+                <div class="panel-header">
+                    <h2 class="panel-title">End screen</h2>
+                </div>
+                <div class="panel-content">
+                    <div class="form-group">
+                        <label class="label">Logo</label>
+                        <div class="logo-display">
+                            <div class="logo-thumb" id="endLogoThumb">
+                                <img id="endLogoImg" src="" alt="Logo">
+                            </div>
+                            <div class="logo-info">
+                                <span class="text" id="endLogoText">Logo found online</span><br>
+                                <span class="text" style="color:var(--text-muted)">You can upload your own logo.</span>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" id="uploadEndLogoBtn">Upload logo</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="label" for="endCompanyName">Company name</label>
+                        <input type="text" class="input" id="endCompanyName" placeholder="Company name">
+                    </div>
+                    <div class="form-group">
+                        <label class="label" for="endAddress">Address</label>
+                        <input type="text" class="input" id="endAddress" placeholder="Enter address">
+                    </div>
+                    <div class="form-group">
+                        <label class="label" for="endPhone">Phone Number</label>
+                        <input type="text" class="input" id="endPhone" placeholder="+1 (555) 000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label class="label" for="endWebsite">Website URL</label>
+                        <input type="text" class="input" id="endWebsite" placeholder="yourwebsite.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="label">Accent color</label>
+                        <div class="color-picker-group">
+                            <div class="color-swatch" id="endAccentSwatch" style="background:#5b5fc7">
+                                <input type="color" id="endAccentColorPicker" value="#5b5fc7">
+                            </div>
+                            <span class="color-hex" id="endAccentHex">#5b5fc7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR CODE PANEL -->
+            <div class="panel-view" id="panelQrcode" style="display:none">
+                <div class="panel-header">
+                    <h2 class="panel-title">QR Code</h2>
+                </div>
+                <div class="panel-content">
+                    <div class="form-group">
+                        <label class="label" for="qrUrl">Website URL for QR Code</label>
+                        <input type="text" class="input" id="qrUrl" placeholder="yourwebsite.com">
+                    </div>
+                    <button class="btn btn-primary" id="generateQrBtn" style="width:100%;margin-bottom:20px">
+                        Generate QR Code
+                    </button>
+                    <div class="qr-preview" id="qrPreview" style="display:none">
+                        <img id="qrImage" src="" alt="QR Code">
+                        <span style="font-size:0.85rem;color:var(--text-secondary)">Scan to visit website</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MUSIC PANEL -->
+            <div class="panel-view" id="panelMusic" style="display:none">
+                <div class="panel-header">
+                    <h2 class="panel-title">Music</h2>
+                </div>
+                <div class="panel-content">
+                    <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:16px">
+                        Select background music for your ad. Music plays throughout the video.
+                    </p>
+                    <div class="music-tracks" id="musicTracks">
+                        <div class="music-track active" data-track="none">
+                            <div class="music-track-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="1" y1="1" x2="23" y2="23" />
+                                    <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4l6-2v11" />
+                                    <circle cx="6" cy="18" r="3" />
+                                </svg>
+                            </div>
+                            <div class="music-track-info">
+                                <div class="music-track-name">No music</div>
+                                <div class="music-track-duration">Silent background</div>
+                            </div>
+                        </div>
+                        <div class="music-track" data-track="upbeat">
+                            <div class="music-track-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M9 18V5l12-2v13" />
+                                    <circle cx="6" cy="18" r="3" />
+                                    <circle cx="18" cy="16" r="3" />
+                                </svg>
+                            </div>
+                            <div class="music-track-info">
+                                <div class="music-track-name">Upbeat Corporate</div>
+                                <div class="music-track-duration">Energetic, modern feel</div>
+                            </div>
+                        </div>
+                        <div class="music-track" data-track="calm">
+                            <div class="music-track-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M9 18V5l12-2v13" />
+                                    <circle cx="6" cy="18" r="3" />
+                                    <circle cx="18" cy="16" r="3" />
+                                </svg>
+                            </div>
+                            <div class="music-track-info">
+                                <div class="music-track-name">Calm Ambient</div>
+                                <div class="music-track-duration">Relaxing, smooth tones</div>
+                            </div>
+                        </div>
+                        <div class="music-track" data-track="inspiring">
+                            <div class="music-track-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M9 18V5l12-2v13" />
+                                    <circle cx="6" cy="18" r="3" />
+                                    <circle cx="18" cy="16" r="3" />
+                                </svg>
+                            </div>
+                            <div class="music-track-info">
+                                <div class="music-track-name">Inspiring Cinematic</div>
+                                <div class="music-track-duration">Emotional, powerful build</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VOICE PANEL -->
+            <div class="panel-view" id="panelVoice" style="display:none">
+                <div class="panel-header">
+                    <h2 class="panel-title">Voice & Script</h2>
+                </div>
+                <div class="panel-content">
+                    <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:16px">
+                        Generate AI voiceover script and convert to professional speech for your video ad.
+                    </p>
+                    
+                    <div class="voice-controls">
+                        <div class="form-group">
+                            <label class="label">Company Name</label>
+                            <input type="text" class="input" id="voiceCompanyName" placeholder="Enter your business name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="label">Description (Optional)</label>
+                            <textarea class="textarea" id="voiceDescription" placeholder="What makes your business special?" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="label">Website (Optional)</label>
+                                <input type="text" class="input" id="voiceWebsite" placeholder="www.example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="label">Phone (Optional)</label>
+                                <input type="text" class="input" id="voicePhone" placeholder="(555) 123-4567">
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" id="generateVoiceBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 1a4 4 0 0 1 4 4v7a4 4 0 1 1-8 0V5a4 4 0 0 1 4-4z" />
+                                <path d="M19 10v2a7 7 0 1 1-14 0v-2" />
+                                <line x1="12" y1="19" x2="12" y2="23" />
+                                <line x1="8" y1="23" x2="16" y2="23" />
+                            </svg>
+                            Generate Voice & Script
+                        </button>
+                    </div>
+                    
+                    <div class="voice-result" id="voiceResult" style="display:none">
+                        <div class="voice-script">
+                            <h4>Generated Script</h4>
+                            <div class="script-text" id="scriptText"></div>
+                        </div>
+                        
+                        <div class="voice-audio">
+                            <h4>Voice Preview</h4>
+                            <audio controls class="audio-player" id="voiceAudioPlayer"></audio>
+                            <div class="voice-actions">
+                                <button class="btn btn-secondary" id="regenerateVoiceBtn">Regenerate</button>
+                                <button class="btn btn-success" id="useVoiceBtn">Use in Video</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- === PREVIEW AREA === -->
+        <section class="studio-preview" id="studioPreview">
+            <button class="studio-close" id="studioClose" title="Close studio">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="preview-container" id="previewContainer">
+                <canvas class="preview-canvas" id="previewCanvas" width="1280" height="720"></canvas>
+                <button class="preview-play-btn" id="previewPlayBtn">
+                    <svg viewBox="0 0 24 24">
+                        <polygon points="5,3 19,12 5,21" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="save-bar">
+                <button class="btn btn-primary btn-lg" id="saveBtn">
+                    Save and continue
+                </button>
+            </div>
+        </section>
+
+        <!-- === TIMELINE === -->
+        <div class="studio-timeline" id="studioTimeline">
+            <div class="timeline-controls">
+                <button class="timeline-play" id="timelinePlayBtn">
+                    <svg viewBox="0 0 24 24">
+                        <polygon points="5,3 19,12 5,21" />
+                    </svg>
+                </button>
+                <span class="timeline-time" id="timelineTime">00:00</span>
+                <div class="timeline-thumbnails" id="timelineThumbs"></div>
+            </div>
+            <div class="timeline-tracks">
+                <div class="timeline-track">
+                    <span class="timeline-track-label">BOTTOM BANNER</span>
+                    <div class="timeline-track-bar track-banner"></div>
+                </div>
+                <div class="timeline-track">
+                    <span class="timeline-track-label">QR CODE</span>
+                    <div class="timeline-track-bar track-qr"></div>
+                </div>
+                <div class="timeline-track">
+                    <span class="timeline-track-label">MUSIC</span>
+                    <div class="timeline-track-bar track-music"></div>
+                </div>
+                <div class="timeline-track">
+                    <span class="timeline-track-label">VOICE & SCRIPT</span>
+                    <div class="timeline-track-bar track-voice"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- IMAGE REPLACEMENT MODAL -->
+    <div class="modal-overlay" id="imageModal">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title" id="modalTitle">Replace image</span>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="image-grid" id="imageGrid"></div>
+        </div>
+    </div>
+
+    <!-- LOGO UPLOAD INPUT (hidden) -->
+    <input type="file" id="logoUploadInput" accept="image/*" style="display:none">
+    <input type="file" id="imageUploadInput" accept="image/*" style="display:none">
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="/js/studio.js"></script>
+</body>
+
+</html>

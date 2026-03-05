@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create TV-ready ads in seconds. Just drop your URL and let AI build on-brand video ads instantly.">
+  <title>Vibe Studio — AI Ad Creator</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body>
+  <div class="landing-page" id="landingPage">
+    <!-- Logo -->
+    <div class="landing-logo">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="36" height="36" rx="8" fill="url(#logo-grad)"/>
+        <path d="M10 12L18 26L26 12" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="logo-grad" x1="0" y1="0" x2="36" y2="36">
+            <stop stop-color="#5b5fc7"/>
+            <stop offset="1" stop-color="#8b5cf6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="landing-logo-text">Studio</span>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="landing-content">
+      <h1 class="landing-title">Create TV ads<br>in seconds</h1>
+      <p class="landing-subtitle">
+        Drop your website URL and let AI build an on-brand video ad.<br>
+        No scripts, no editing — just instant, professional creative.
+      </p>
+
+      <!-- URL Input -->
+      <form id="urlForm" class="url-input-wrapper">
+        <input 
+          type="text" 
+          class="input" 
+          id="urlInput"
+          placeholder="Enter your website URL (e.g. crumblepakistan.com)"
+          autocomplete="url"
+          required
+        >
+        <button type="submit" class="btn btn-primary" id="generateBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+          Generate Ad
+        </button>
+      </form>
+      <p class="landing-hint">Free • No sign-up required • Takes ~60 seconds</p>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text" id="loadingText">Analyzing your website...</div>
+    <div class="loading-subtext" id="loadingSubtext">Scraping company details and images</div>
+    <div class="loading-progress">
+      <div class="loading-progress-bar" id="loadingBar"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
